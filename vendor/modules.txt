@@ -1,6 +1,6 @@
 # github.com/MarkRosemaker/errpath v0.0.0-20261204161426-8a020848f27e
 ## explicit; go 1.23.2
 github.com/MarkRosemaker/errpath
-# golang.org/x/exp v0.0.0-20261201173642-769317750722
+# golang.org/x/exp v0.0.0-20261204195416-b0c589a68986
 ## explicit; go 1.26.0
 golang.org/x/exp/maps
