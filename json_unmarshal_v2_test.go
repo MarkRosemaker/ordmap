@@ -3,6 +3,7 @@ package ordmap_test
 import (
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"errors"
 	"io"
 	"reflect"
 	"testing"
@@ -22,6 +23,8 @@ func TestUnmarshalJSONFrom(t *testing.T) {
 		{"ordered map with pointer value", OrderedMapPointer{}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
 			if err := json.Unmarshal([]byte(want), &tc.om); err != nil {
 				t.Fatal(err)
 			}
@@ -60,7 +63,11 @@ func TestUnmarshal_Errors(t *testing.T) {
 		},
 	} {
 		t.Run(testType.name, func(t *testing.T) {
+			t.Parallel()
+
 			t.Run("invalid key", func(t *testing.T) {
+				t.Parallel()
+
 				err := json.Unmarshal([]byte(`{1}`), reflect.New(testType.tp).Interface())
 
 				synErr := errAs[jsontext.SyntacticError](t, err)
@@ -76,10 +83,12 @@ func TestUnmarshal_Errors(t *testing.T) {
 			})
 
 			t.Run("empty", func(t *testing.T) {
+				t.Parallel()
+
 				err := json.Unmarshal(nil, reflect.New(testType.tp).Interface())
 
 				syntErr := errAs[jsontext.SyntacticError](t, err)
-				if syntErr.Err != io.ErrUnexpectedEOF {
+				if !errors.Is(syntErr.Err, io.ErrUnexpectedEOF) {
 					t.Fatalf("want: %q, got: %q", io.ErrUnexpectedEOF, syntErr.Err)
 				}
 			})
@@ -96,6 +105,8 @@ func TestUnmarshal_Errors(t *testing.T) {
 				},
 			} {
 				t.Run(tc.name, func(t *testing.T) {
+					t.Parallel()
+
 					err := json.Unmarshal([]byte(tc.data), reflect.New(testType.tp).Interface())
 
 					semErr := errAs[json.SemanticError](t, err)
@@ -112,6 +123,8 @@ func TestUnmarshal_Errors(t *testing.T) {
 			}
 
 			t.Run("missing string for object name", func(t *testing.T) {
+				t.Parallel()
+
 				err := json.Unmarshal([]byte(`{"foo":1}`), reflect.New(testType.tp).Interface())
 
 				semErr := errAs[json.SemanticError](t, err)

@@ -13,11 +13,11 @@ var (
 )
 
 type (
-	// a user-defined ordered map
+	// a user-defined ordered map.
 	UserDefinedOrderedMap map[string]*ValueWithIndex
-	// an ordered map with a non-pointer value
+	// an ordered map with a non-pointer value.
 	OrderedMap = ordmap.OrderedMap[string, Value]
-	// an ordered map with a pointer value
+	// an ordered map with a pointer value.
 	OrderedMapPointer = ordmap.OrderedMap[string, *Value]
 )
 

@@ -29,6 +29,8 @@ func TestSort(t *testing.T) {
 	t.Parallel()
 
 	t.Run("user defined ordered map", func(t *testing.T) {
+		t.Parallel()
+
 		var om UserDefinedOrderedMap
 
 		om.Sort() // no panic
@@ -51,6 +53,8 @@ func TestSort(t *testing.T) {
 	})
 
 	t.Run("ordered map", func(t *testing.T) {
+		t.Parallel()
+
 		var om OrderedMap
 
 		om.Sort(less) // no panic
@@ -63,6 +67,8 @@ func TestSort(t *testing.T) {
 	})
 
 	t.Run("ordered map with pointer value", func(t *testing.T) {
+		t.Parallel()
+
 		var om OrderedMapPointer
 
 		om.Sort(less) // no panic
