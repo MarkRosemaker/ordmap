@@ -16,6 +16,8 @@ func TestByIndex(t *testing.T) {
 	t.Parallel()
 
 	t.Run("user defined ordered map", func(t *testing.T) {
+		t.Parallel()
+
 		om := UserDefinedOrderedMap{
 			"foo": &ValueWithIndex{idx: 1},
 			"bar": &ValueWithIndex{idx: 2},
@@ -26,6 +28,8 @@ func TestByIndex(t *testing.T) {
 	})
 
 	t.Run("ordered map", func(t *testing.T) {
+		t.Parallel()
+
 		var om OrderedMap
 		om.Set("foo", Value{})
 		om.Set("bar", Value{})
@@ -37,6 +41,8 @@ func TestByIndex(t *testing.T) {
 	})
 
 	t.Run("ordered map with pointer value", func(t *testing.T) {
+		t.Parallel()
+
 		var om OrderedMapPointer
 		om.Set("foo", &Value{})
 		om.Set("bar", &Value{})
