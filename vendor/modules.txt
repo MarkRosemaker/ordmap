@@ -1,3 +1,3 @@
-# github.com/MarkRosemaker/errpath v0.0.0-20261219050349-4f16867de7d7
+# github.com/MarkRosemaker/errpath v0.0.0-20261220001622-c9e847d664de
 ## explicit; go 1.26
 github.com/MarkRosemaker/errpath
