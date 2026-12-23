@@ -144,3 +144,53 @@ func TestUnmarshal_Errors(t *testing.T) {
 		})
 	}
 }
+
+func TestUnmarshalJSONFrom_Null(t *testing.T) {
+	t.Parallel()
+
+	t.Run("in place of the map", func(t *testing.T) {
+		t.Parallel()
+
+		out := struct {
+			A UserDefinedOrderedMap
+			B OrderedMap
+		}{A: UserDefinedOrderedMap{"foo": {}}, B: OrderedMap{"foo": {}}}
+		if err := json.Unmarshal([]byte(`{"A":null,"B":null}`), &out); err != nil {
+			t.Fatal(err)
+		}
+
+		if out.A != nil || out.B != nil {
+			t.Fatalf("want nil maps, got: %v", out)
+		}
+	})
+
+	t.Run("in place of a pointer that holds the index", func(t *testing.T) {
+		t.Parallel()
+
+		var om UserDefinedOrderedMap
+
+		err := json.Unmarshal([]byte(`{"foo":null}`), &om)
+		if want := `["foo"]: null cannot keep its place in the order`; err == nil {
+			t.Fatal("expected error")
+		} else if semErr := errAs[json.SemanticError](t, err); semErr.Err.Error() != want {
+			t.Fatalf("got: %q, want: %q", semErr.Err, want)
+		}
+	})
+
+	t.Run("in place of a pointer in an OrderedMap", func(t *testing.T) {
+		t.Parallel()
+
+		const want = `{"foo":null,"bar":{"foo":"","bar":0}}`
+
+		var om OrderedMapPointer
+		if err := json.Unmarshal([]byte(want), &om); err != nil {
+			t.Fatal(err)
+		}
+
+		if got, err := json.Marshal(om); err != nil {
+			t.Fatal(err)
+		} else if string(got) != want {
+			t.Fatalf("got: %s, want: %s", got, want)
+		}
+	})
+}

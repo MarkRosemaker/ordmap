@@ -115,3 +115,24 @@ func testByIndex[V, Val any, M interface {
 		t.Fatalf("got: %d, want: %d", i, wantSize)
 	}
 }
+
+func TestByIndex_DeletedWhileRanging(t *testing.T) {
+	t.Parallel()
+
+	var om OrderedMapPointer
+	om.Set("foo", &Value{})
+	om.Set("bar", &Value{})
+	om.Set("baz", &Value{})
+
+	var got []string
+
+	for k := range om.ByIndex() {
+		delete(om, "bar")
+
+		got = append(got, k)
+	}
+
+	if want := []string{"foo", "baz"}; !slices.Equal(got, want) {
+		t.Fatalf("got: %v, want: %v", got, want)
+	}
+}
