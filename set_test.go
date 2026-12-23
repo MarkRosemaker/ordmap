@@ -1,6 +1,7 @@
 package ordmap_test
 
 import (
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/MarkRosemaker/ordmap"
@@ -40,5 +41,21 @@ func TestSet(t *testing.T) {
 		}
 
 		i++
+	}
+}
+
+func TestSet_AgainMovesToTheEnd(t *testing.T) {
+	var om OrderedMap
+	om.Set("foo", Value{Bar: 1})
+	om.Set("bar", Value{Bar: 2})
+	om.Set("foo", Value{Bar: 3})
+
+	got, err := json.Marshal(om)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if want := `{"bar":{"foo":"","bar":2},"foo":{"foo":"","bar":3}}`; string(got) != want {
+		t.Fatalf("got: %s, want: %s", got, want)
 	}
 }
