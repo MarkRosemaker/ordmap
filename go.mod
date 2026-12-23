@@ -2,4 +2,4 @@ module github.com/MarkRosemaker/ordmap
 
 go 1.27
 
-require github.com/MarkRosemaker/errpath v0.0.0-20261222230438-b19682b21934
+require github.com/MarkRosemaker/errpath v0.0.0-20261223185035-bd19d3d942bb
